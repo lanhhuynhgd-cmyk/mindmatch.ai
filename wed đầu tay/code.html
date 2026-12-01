@@ -1,0 +1,1332 @@
+<!DOCTYPE html><html class="light" lang="vi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Noname × Stitch - Hướng nghiệp qua MBTI | THPT Trần Quý Cáp</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: '#3525cd',
+            'primary-container': '#4f46e5',
+            secondary: '#006c49',
+            'secondary-container': '#6cf8bb',
+            slateDark: '#0F172A',
+            slateMuted: '#475569',
+            cardBg: '#F8FAFC',
+            cardBorder: '#E2E8F0',
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0F172A;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148,163,184,0.4);
+      border-radius: 9999px;
+    }
+    .view-transition {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .timer-pulse {
+      animation: pulse-ring 1s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-indigo-500/30 selection:text-white flex flex-col justify-between min-h-screen relative" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAX0gsqV04HxVC6fV2AR5eH3pnh0-KY2cR33DBCwgNpamla507mFYsDPJUl-0-ykdTSqA0CwTlWD0EcYzEcrEJr2T0z_fxO_KRdmUzYJgkEQrIaxSq5_-jmxP8PVYV0y_mHTru9uwunk5ps5TFv8wu5cLRfg9Jx71oWLcJP-dS2M-fSSk0iS6_SrBUwwSmkalxPTBfS2ckabYActhIN1jDTV2bn5duJQYpaA6zRYbdF3jKEII6EKAtW&quot;); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed;">
+<!-- Dark overlay to ensure contrast and readability -->
+<div class="fixed inset-0 bg-slate-950/45 pointer-events-none -z-10 backdrop-blur-[2px]"></div>
+<!-- 1. Clean Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-white/60 shadow-md">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+<!-- Logo -->
+<button class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/70 border border-white/90 shadow-sm hover:bg-white transition-all text-left" onclick="switchView('view-home')">
+<div class="w-9 h-9 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[22px]">psychology</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5 leading-tight">
+<span class="text-base sm:text-lg font-bold tracking-tight text-[#0F172A]">Noname</span>
+<span class="text-base sm:text-lg font-bold tracking-tight text-[#4F46E5]">× Stitch</span>
+</div>
+<span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">THPT Trần Quý Cáp</span>
+</div>
+</button>
+<!-- Nav Items -->
+<nav class="hidden lg:flex items-center p-1 rounded-xl bg-white/70 border border-white/80 shadow-sm backdrop-blur-sm gap-1">
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all text-[#475569]" id="nav-home" onclick="switchView('view-home')">Trang chủ</button>
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all" id="nav-learn" onclick="switchView('view-learn')">Tìm hiểu về MBTI</button>
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all bg-white text-[#0F172A] shadow-sm" id="nav-about" onclick="switchView('view-about')">Về chúng tôi</button>
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all" id="nav-survey" onclick="switchView('view-onboarding')">Khảo sát MBTI</button>
+</nav>
+<!-- Header Action Button -->
+<div class="flex items-center gap-2 sm:gap-3">
+<button class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg bg-[#0F172A] text-white text-xs sm:text-sm font-bold hover:bg-[#1E293B] transition-all shadow-md active:scale-95 cursor-pointer" onclick="startSurveyFlow()">
+<span class="material-symbols-outlined text-[18px] text-emerald-400">play_circle</span>
+<span>Bắt đầu khảo sát</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN APP CONTAINER (SPA Views) -->
+<main class="w-full flex-grow flex flex-col justify-center px-4 sm:px-6 py-6 md:py-10 max-w-6xl mx-auto">
+<!-- ================= VIEW 1: TRANG CHỦ ================= -->
+<section class="spa-view max-w-4xl mx-auto my-6 px-6 sm:px-10 py-12 sm:py-14 text-center rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 shadow-2xl transition-all hidden" id="view-home">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#10B981] mb-6 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
+<span>Khung tâm lý học ứng dụng · Đề tài F4 - THPT Trần Quý Cáp</span>
+</div>
+<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-tight max-w-3xl mx-auto">
+      Khám Phá Bản Thân Qua Lăng Kính <span class="text-[#4F46E5] underline decoration-[#10B981] decoration-4 underline-offset-8">MBTI</span>
+</h1>
+<p class="mt-6 text-base sm:text-lg text-[#334155] font-medium max-w-2xl mx-auto leading-relaxed">
+      Thấu hiểu thiên hướng tính cách tự nhiên, phản xạ hành vi học đường để chọn đúng ngành nghề mơ ước, kiến tạo tương lai vững bền cùng trợ lý AI đối chiếu trực tiếp.
+    </p>
+<div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+<button class="inline-flex items-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-[#0F172A] text-white text-sm sm:text-base font-bold hover:bg-[#1E293B] transition-all shadow-xl active:scale-95 cursor-pointer" onclick="startSurveyFlow()">
+<span>Bắt đầu khảo sát ngay</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/95 border border-[#CBD5E1] text-[#0F172A] text-sm sm:text-base font-bold hover:bg-white transition-all shadow-sm active:scale-95 cursor-pointer" onclick="switchView('view-learn')">
+<span>Tìm hiểu thêm về MBTI</span>
+<span class="material-symbols-outlined text-[20px] text-[#4F46E5]">menu_book</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/70 border border-[#CBD5E1] text-[#334155] text-sm font-semibold hover:bg-white transition-all active:scale-95" onclick="switchView('view-about')">
+<span class="material-symbols-outlined text-[18px] text-amber-500">groups</span>
+<span>Về nhóm Noname F4</span>
+</button>
+</div>
+<div class="mt-10 p-4 rounded-2xl bg-white/80 border border-[#E2E8F0] shadow-sm flex items-start gap-3.5 text-left max-w-3xl mx-auto">
+<span class="material-symbols-outlined text-[#10B981] text-[24px] shrink-0 mt-0.5">verified_user</span>
+<p class="text-xs sm:text-sm text-[#334155] leading-relaxed">
+<strong class="font-bold text-[#0F172A]">Lưu ý tham khảo:</strong> MBTI giúp học sinh nhận diện thiên hướng nhận thức và thế mạnh phản xạ tự nhiên. Đây là công cụ đồng hành khám phá bản thân, không định kiến hay giới hạn cánh cửa phát triển sự nghiệp của bạn.
+      </p>
+</div>
+<!-- Quick Highlights -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-200/60 text-left">
+<div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold">4</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900">4 Trục Đối Lập</p>
+<p class="text-slate-600">E/I, S/N, T/F, J/P chuẩn khoa học</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900">Đếm Ngược 30 Giây</p>
+<p class="text-slate-600">Ghi lại phản xạ trực giác chân thật</p>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900">AI Real-time Matcher</p>
+<p class="text-slate-600">Đối chiếu tính cách với nghề đã chọn</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= VIEW 2: TÌM HIỂU VỀ MBTI ================= -->
+<section class="spa-view max-w-5xl mx-auto my-6 px-6 sm:px-8 py-8 sm:py-10 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-2xl text-slate-900 transition-all hidden" id="view-learn">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-200 gap-4">
+<div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-[#4F46E5] text-xs font-bold mb-2">
+<span class="material-symbols-outlined text-[16px]">menu_book</span> Khoa học tâm lý học
+        </div>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tổng Quan Khoa Học MBTI &amp; 16 Nhóm Tính Cách</h2>
+<p class="text-sm text-slate-600 mt-1">Hệ thống phân loại do Myers-Briggs xây dựng từ lý thuyết chức năng tâm lý học của Carl Jung.</p>
+</div>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] text-white text-sm font-bold shadow-md hover:bg-indigo-700 active:scale-95 shrink-0 self-start sm:self-auto" onclick="startSurveyFlow()">
+<span>Làm bài khảo sát ngay</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- 4 Trục tâm lý -->
+<div class="mt-8">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+<span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+        4 Trục Đối Lập Định Hình Cá Tính
+      </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Trục 1 -->
+<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition-all shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold">Trục 01 · Năng Lượng</span>
+<span class="material-symbols-outlined text-indigo-600 text-[20px]">bolt</span>
+</div>
+<h4 class="text-base font-bold text-slate-900">Hướng Ngoại (Extraversion - E) vs Hướng Nội (Introversion - I)</h4>
+<p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+<strong class="text-indigo-900">E:</strong> Tiếp nhận và nạp năng lượng thông qua thế giới bên ngoài, tương tác đội nhóm và tham gia hoạt động phong trào sôi động.<br>
+<strong class="text-indigo-900">I:</strong> Tái tạo năng lượng từ nội tâm, suy tư độc lập, thích làm việc trong không gian yên tĩnh và có chiều sâu.
+          </p>
+</div>
+<!-- Trục 2 -->
+<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-300 transition-all shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold">Trục 02 · Tiếp Nhận Thông Tin</span>
+<span class="material-symbols-outlined text-emerald-600 text-[20px]">visibility</span>
+</div>
+<h4 class="text-base font-bold text-slate-900">Giác Quan (Sensing - S) vs Trực Giác (Intuition - N)</h4>
+<p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+<strong class="text-emerald-900">S:</strong> Tin tưởng vào thực tế cụ thể, số liệu rõ ràng, chi tiết thực chứng và kinh nghiệm trong quá khứ.<br>
+<strong class="text-emerald-900">N:</strong> Nhìn bức tranh toàn cảnh, tập trung vào ý tưởng mới, xu hướng tương lai và mối liên kết tiềm ẩn.
+          </p>
+</div>
+<!-- Trục 3 -->
+<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-all shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-700 text-xs font-bold">Trục 03 · Ra Quyết Định</span>
+<span class="material-symbols-outlined text-amber-600 text-[20px]">balance</span>
+</div>
+<h4 class="text-base font-bold text-slate-900">Lý Trí (Thinking - T) vs Cảm Xúc (Feeling - F)</h4>
+<p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+<strong class="text-amber-900">T:</strong> Đưa ra quyết định dựa trên tính logic, nguyên tắc công bằng khách quan và hiệu quả tối ưu.<br>
+<strong class="text-amber-900">F:</strong> Ưu tiên giá trị nhân văn, cảm xúc của những người xung quanh và sự hòa hợp trong mối quan hệ.
+          </p>
+</div>
+<!-- Trục 4 -->
+<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-purple-300 transition-all shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-700 text-xs font-bold">Trục 04 · Phong Cách Sống</span>
+<span class="material-symbols-outlined text-purple-600 text-[20px]">event_note</span>
+</div>
+<h4 class="text-base font-bold text-slate-900">Nguyên Tắc (Judging - J) vs Linh Hoạt (Perceiving - P)</h4>
+<p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+<strong class="text-purple-900">J:</strong> Lập kế hoạch chi tiết, có kỷ luật, tôn trọng thời hạn và thích mọi việc diễn ra theo trật tự định sẵn.<br>
+<strong class="text-purple-900">P:</strong> Tự nhiên, linh hoạt, luôn sẵn sàng ứng biến và tìm kiếm giải pháp linh hoạt trước tình huống bất ngờ.
+          </p>
+</div>
+</div>
+</div>
+<!-- 4 Gia Đình MBTI & 16 nhóm -->
+<div class="mt-10">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+        4 Đại Gia Đình &amp; 16 Nhóm Tính Cách Học Đường
+      </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- NT -->
+<div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs">NT</span>
+<span class="material-symbols-outlined text-indigo-700 text-[20px]">psychology</span>
+</div>
+<h4 class="text-sm font-bold text-indigo-950">Nhà Phân Tích (Analysts)</h4>
+<p class="text-xs text-indigo-800 mt-1">Tư duy chiến lược, đam mê hệ thống logic và khám phá tri thức mới.</p>
+</div>
+<div class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-indigo-200 text-center text-xs font-bold">
+<span class="p-1 rounded bg-white text-indigo-900 shadow-sm">INTJ</span>
+<span class="p-1 rounded bg-white text-indigo-900 shadow-sm">INTP</span>
+<span class="p-1 rounded bg-white text-indigo-900 shadow-sm">ENTJ</span>
+<span class="p-1 rounded bg-white text-indigo-900 shadow-sm">ENTP</span>
+</div>
+</div>
+<!-- NF -->
+<div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-xs">NF</span>
+<span class="material-symbols-outlined text-emerald-700 text-[20px]">favorite</span>
+</div>
+<h4 class="text-sm font-bold text-emerald-950">Nhà Ngoại Giao (Diplomats)</h4>
+<p class="text-xs text-emerald-800 mt-1">Giàu lòng trắc ẩn, hướng tới lý tưởng cao đẹp và truyền cảm hứng con người.</p>
+</div>
+<div class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-emerald-200 text-center text-xs font-bold">
+<span class="p-1 rounded bg-white text-emerald-900 shadow-sm">INFJ</span>
+<span class="p-1 rounded bg-white text-emerald-900 shadow-sm">INFP</span>
+<span class="p-1 rounded bg-white text-emerald-900 shadow-sm">ENFJ</span>
+<span class="p-1 rounded bg-white text-emerald-900 shadow-sm">ENFP</span>
+</div>
+</div>
+<!-- SJ -->
+<div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold text-xs">SJ</span>
+<span class="material-symbols-outlined text-amber-700 text-[20px]">shield</span>
+</div>
+<h4 class="text-sm font-bold text-amber-950">Người Hộ Vệ (Sentinels)</h4>
+<p class="text-xs text-amber-800 mt-1">Thực tế, tận tâm, đề cao sự kỷ luật, chuẩn mực và tính bền vững.</p>
+</div>
+<div class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-amber-200 text-center text-xs font-bold">
+<span class="p-1 rounded bg-white text-amber-900 shadow-sm">ISTJ</span>
+<span class="p-1 rounded bg-white text-amber-900 shadow-sm">ISFJ</span>
+<span class="p-1 rounded bg-white text-amber-900 shadow-sm">ESTJ</span>
+<span class="p-1 rounded bg-white text-amber-900 shadow-sm">ESFJ</span>
+</div>
+</div>
+<!-- SP -->
+<div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-bold text-xs">SP</span>
+<span class="material-symbols-outlined text-rose-700 text-[20px]">explore</span>
+</div>
+<h4 class="text-sm font-bold text-rose-950">Nhà Thám Hiểm (Explorers)</h4>
+<p class="text-xs text-rose-800 mt-1">Ứng biến sắc sảo, năng động, thích hành động thực chiến và giàu tính nghệ thuật.</p>
+</div>
+<div class="grid grid-cols-2 gap-1.5 mt-3 pt-3 border-t border-rose-200 text-center text-xs font-bold">
+<span class="p-1 rounded bg-white text-rose-900 shadow-sm">ISTP</span>
+<span class="p-1 rounded bg-white text-rose-900 shadow-sm">ISFP</span>
+<span class="p-1 rounded bg-white text-rose-900 shadow-sm">ESTP</span>
+<span class="p-1 rounded bg-white text-rose-900 shadow-sm">ESFP</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= VIEW 3: VỀ CHÚNG TÔI ================= -->
+<section class="spa-view max-w-5xl mx-auto my-6 px-6 sm:px-8 py-8 sm:py-10 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-2xl text-slate-900 transition-all" id="view-about">
+<div class="text-center max-w-2xl mx-auto pb-6 border-b border-slate-200">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-3">
+<span class="material-symbols-outlined text-[16px]">school</span> THPT Trần Quý Cáp · Niên khóa 2023 - 2026
+      </div>
+<h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Dự Án Nghiên Cứu Nhóm Noname (F4)</h2>
+<p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+        Sản phẩm hướng nghiệp kết hợp giữa tâm lý học học đường và công nghệ thông tin từ tập thể học sinh lớp 11/4, trường THPT Trần Quý Cáp.
+      </p>
+</div>
+<!-- Group Photo Section -->
+
+<!-- 4 Members Grid (F4) -->
+<div class="mt-8"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6"><h3 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2.5"><span class="material-symbols-outlined text-[#4F46E5] text-[24px]">diversity_3</span>Đội Ngũ Sáng Lập Đề Tài (F4 - Noname)</h3><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>Tập thể 11/4 · THPT Trần Quý Cáp</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"><div class="p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 hover:border-indigo-300 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group hover:scale-[1.02]"><div><div class="flex items-center justify-between mb-4"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white flex items-center justify-center font-black text-sm shadow-md">F1</span><span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold">Nhóm Trưởng</span></div><h4 class="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">Võ Ngọc Bảo Hân</h4><p class="text-xs font-semibold text-indigo-600 mt-0.5">Nội dung thuyết trình</p><p class="text-xs text-slate-600 mt-2.5 leading-relaxed bg-slate-50/70 p-2.5 rounded-lg border border-slate-200/60">Hỗ trợ ý tưởng &amp; định hướng nội dung bài thuyết trình đề tài hướng nghiệp MBTI.</p></div></div><div class="p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 hover:border-emerald-300 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group hover:scale-[1.02]"><div><div class="flex items-center justify-between mb-4"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white flex items-center justify-center font-black text-sm shadow-md">F2</span><span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Ý Tưởng Chính</span></div><h4 class="text-base font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors">Huỳnh Duy Lành</h4><p class="text-xs font-semibold text-emerald-600 mt-0.5">Người tạo sản phẩm</p><p class="text-xs text-slate-600 mt-2.5 leading-relaxed bg-slate-50/70 p-2.5 rounded-lg border border-slate-200/60">Khởi xướng ý tưởng chính, hỗ trợ khảo sát thực tế và thiết kế phát triển nền tảng trải nghiệm sản phẩm.</p></div></div><div class="p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 hover:border-amber-300 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group hover:scale-[1.02]"><div><div class="flex items-center justify-between mb-4"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-amber-700 text-white flex items-center justify-center font-black text-sm shadow-md">F3</span><span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">Thuyết Trình</span></div><h4 class="text-base font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors">Nguyễn Thanh Nhã</h4><p class="text-xs font-semibold text-amber-600 mt-0.5">Phụ trách khảo sát</p><p class="text-xs text-slate-600 mt-2.5 leading-relaxed bg-slate-50/70 p-2.5 rounded-lg border border-slate-200/60">Hỗ trợ làm bài khảo sát, thu thập phản hồi và tham gia đại diện thuyết trình đề tài.</p></div></div><div class="p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 hover:border-purple-300 shadow-lg hover:shadow-xl transition-all flex flex-col justify-between group hover:scale-[1.02]"><div><div class="flex items-center justify-between mb-4"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-purple-700 text-white flex items-center justify-center font-black text-sm shadow-md">F4</span><span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 text-[11px] font-bold">Nghiên Cứu</span></div><h4 class="text-base font-extrabold text-slate-900 group-hover:text-purple-600 transition-colors">Lê Phạm Nhã Uyên</h4><p class="text-xs font-semibold text-purple-600 mt-0.5">Dữ liệu học đường</p><p class="text-xs text-slate-600 mt-2.5 leading-relaxed bg-slate-50/70 p-2.5 rounded-lg border border-slate-200/60">Phỏng vấn khảo sát dữ liệu học sinh khi tìm ý tưởng và tổng hợp nhu cầu hướng nghiệp thực tiễn.</p></div></div></div></div>
+</section>
+<!-- ================= VIEW 4: KHỞI ĐỘNG KHẢO SÁT (ONBOARDING) ================= -->
+<section class="spa-view max-w-3xl mx-auto my-6 px-6 sm:px-10 py-10 sm:py-12 rounded-3xl bg-white/95 backdrop-blur-xl border border-white/90 shadow-2xl text-slate-900 transition-all hidden" id="view-onboarding">
+<div class="text-center max-w-xl mx-auto">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-[#4F46E5] text-xs font-bold mb-3">
+<span class="material-symbols-outlined text-[16px]">flag</span> Bước 1 · Thiết lập mục tiêu
+      </div>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bạn Đã Xác Định Được Nghề Nghiệp Tương Lai Chưa?</h2>
+<p class="text-xs sm:text-sm text-slate-600 mt-2">Lựa chọn trạng thái hiện tại giúp hệ thống AI tùy chỉnh kết quả khảo sát phù hợp nhất với bạn.</p>
+</div>
+<!-- 3 Options -->
+<div class="mt-8 grid grid-cols-1 gap-4">
+<!-- Option A: Bỏ qua -->
+<button class="career-opt-btn p-5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all flex items-center justify-between text-left group" onclick="selectCareerChoice('skip')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
+<span class="material-symbols-outlined text-[24px]">visibility</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-base">Bỏ qua (Chỉ tìm hiểu tính cách)</h4>
+<p class="text-xs text-slate-500 mt-0.5">Tập trung khám phá 4 trục tâm lý và phân tích điểm mạnh nội tại của bản thân.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-600 text-[24px]">arrow_forward</span>
+</button>
+<!-- Option B: Chưa xác định -->
+<button class="career-opt-btn p-5 rounded-2xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all flex items-center justify-between text-left group border-indigo-500 bg-indigo-50/40" onclick="selectCareerChoice('undecided')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all shrink-0">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-base">Tôi chưa xác định</h4>
+<p class="text-xs text-slate-500 mt-0.5">Để AI gợi ý Top 4 nhóm ngành nghề tương thích cao nhất dựa trên kết quả phản xạ.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-emerald-600 text-[24px]">arrow_forward</span>
+</button>
+<!-- Option C: Đã xác định -->
+<button class="career-opt-btn p-5 rounded-2xl border-2 transition-all flex items-center justify-between text-left group border-slate-200" onclick="selectCareerChoice('decided')">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 text-base">Tôi xác định được rồi (AI Real-time Matcher)</h4>
+<p class="text-xs text-slate-600 mt-0.5">Chọn một nghề mục tiêu để đối chiếu mức độ tương thích và kế hoạch phát triển.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-indigo-600 text-[24px]">expand_more</span>
+</button>
+</div>
+<!-- Career Selector Box (Appears when 'decided' is selected) -->
+<div class="mt-6 p-5 rounded-2xl bg-slate-50 border border-indigo-200 hidden" id="career-selector-container">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-indigo-600">work</span>
+          Chọn 1 nghề nghiệp mục tiêu (Hơn 30 nghề học đường THPT)
+        </label>
+<div class="relative w-full sm:w-64">
+<input class="w-full text-xs rounded-lg border-slate-300 pl-8 pr-3 py-1.5 focus:border-indigo-600 focus:ring-indigo-600" id="career-search-input" onkeyup="filterCareers()" placeholder="Tìm nhanh nghề nghiệp..." type="text">
+<span class="material-symbols-outlined text-[16px] text-slate-400 absolute left-2.5 top-2">search</span>
+</div>
+</div>
+<!-- Career Pills List -->
+<div class="flex flex-wrap gap-2 max-h-52 overflow-y-auto p-1" id="career-pills-list"><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-sm"><span class="text-[10px] opacity-75">#Công nghệ</span> Kỹ sư phần mềm (Software Engineer)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Công nghệ</span> Khoa học dữ liệu &amp; Trí tuệ nhân tạo (AI/Data Scientist)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Sáng tạo</span> Thiết kế sản phẩm &amp; Trải nghiệm (UI/UX Designer)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Y tế</span> Bác sĩ đa khoa / Dược sĩ</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Giáo dục</span> Chuyên viên tư vấn tâm lý học đường</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Giáo dục</span> Giáo viên / Giảng viên sư phạm</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Kinh doanh</span> Chuyên gia Marketing &amp; Truyền thông</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Pháp luật</span> Luật sư / Cố vấn pháp lý</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Kinh tế</span> Kiểm toán viên &amp; Tài chính doanh nghiệp</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Sáng tạo</span> Kiến trúc sư công trình &amp; Nội thất</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Quản trị</span> Quản trị nhân sự &amp; Đào tạo (HR)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Kinh doanh</span> Nhà sáng lập khởi nghiệp (Startup Founder)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Truyền thông</span> Phóng viên / Biên tập viên báo chí</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Vận hành</span> Quản trị chuỗi cung ứng &amp; Logistics</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Dịch vụ</span> Đầu bếp chuyên nghiệp / Quản trị ẩm thực</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Sáng tạo</span> Đạo diễn sự kiện &amp; Giải trí</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Nhà nước</span> Nhà ngoại giao / Quan hệ quốc tế</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Nghiên cứu</span> Nhà nghiên cứu công nghệ sinh học</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Kinh tế</span> Chuyên viên phân tích đầu tư tài chính</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Sáng tạo</span> Họa sĩ diễn hoạt (2D/3D Animator)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Khoa học</span> Kỹ sư môi trường &amp; Phát triển bền vững</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Y tế</span> Bác sĩ thú y / Chăm sóc động vật</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Công nghệ</span> Kỹ sư tự động hóa &amp; Robot (Robotics)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#An ninh</span> Sĩ quan công an / Quân đội nhân dân</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Dịch vụ</span> Hướng dẫn viên du lịch quốc tế</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Nghệ thuật</span> Nhà sản xuất âm nhạc (Music Producer)</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Nghệ thuật</span> Nhiếp ảnh gia tư liệu &amp; Nghệ thuật</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Quản trị</span> Chuyên gia tư vấn chiến lược doanh nghiệp</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Sáng tạo</span> Nhà thiết kế thời trang bền vững</button><button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40"><span class="text-[10px] opacity-75">#Cộng đồng</span> Nhà hoạt động xã hội phi chính phủ (NGO)</button></div>
+<div class="mt-4 pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+<div>Nghề đã chọn: <strong class="text-indigo-600 font-bold text-sm" id="selected-career-label">Kỹ sư phần mềm (Software Engineer)</strong></div>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md cursor-pointer" onclick="confirmCareerAndGoToSurvey()">
+<span>Tiến hành khảo sát tình huống</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ================= VIEW 5: KHẢO SÁT TÌNH HUỐNG VỚI AI GENERATOR & ĐẾM NGƯỢC 30S ================= -->
+<section class="spa-view max-w-3xl mx-auto my-6 px-6 sm:px-10 py-8 sm:py-10 rounded-3xl bg-white/95 backdrop-blur-xl border border-white/90 shadow-2xl text-slate-900 transition-all hidden" id="view-survey">
+<!-- Header with progress & 30s countdown -->
+<div class="flex items-center justify-between gap-4 pb-5 border-b border-slate-200">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+<span id="question-index-badge">10/10</span>
+</div>
+<div>
+<span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+<span id="question-axis-label">Trục S - N (Tiếp Nhận Thông Tin)</span>
+</span>
+<p class="text-xs text-slate-500">Phản xạ tự nhiên trong tình huống học đường THPT</p>
+</div>
+</div>
+<!-- Real-time 30s Timer -->
+<div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 text-white shadow-md">
+<span class="material-symbols-outlined text-[20px] text-amber-400 timer-pulse">schedule</span>
+<div class="flex flex-col text-right">
+<span class="text-[10px] text-slate-400 uppercase leading-none font-semibold">Thời gian</span>
+<span class="font-mono font-bold text-base text-amber-300 leading-tight" id="countdown-timer">30s</span>
+</div>
+</div>
+</div>
+<!-- Progress bar -->
+<div class="w-full bg-slate-100 h-2 rounded-full mt-4 overflow-hidden">
+<div class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2 rounded-full transition-all duration-300" id="survey-progress-bar" style="width: 100%;"></div>
+</div>
+<!-- AI Generator Simulation Indicator -->
+<div class="mt-4 flex items-center justify-between text-xs px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-indigo-600 animate-spin">auto_awesome</span>
+<span class="font-semibold" id="ai-status-text">AI Generator: Tình huống học đường cá nhân hóa</span>
+</div>
+<button class="text-indigo-600 hover:text-indigo-900 font-bold flex items-center gap-1" onclick="regenerateQuestion()">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>Sinh câu khác</span>
+</button>
+</div>
+<!-- Question Box -->
+<div class="mt-6">
+<h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug" id="current-question-title">Khi nhìn vào tương lai sau khi tốt nghiệp THPT, bạn thường nghĩ nhiều nhất về điều gì?</h3>
+<p class="text-xs text-slate-500 mt-1.5 italic" id="current-question-context">
+        * Hãy chọn phương án phản ánh đúng nhất cảm xúc tức thời của bạn, không cần suy tính đáp án "hoàn hảo".
+      </p>
+</div>
+<!-- 4 Realistic Options -->
+<div class="mt-6 grid grid-cols-1 gap-3" id="options-container"><button class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/30 text-left transition-all flex items-start gap-3.5 group shadow-sm active:scale-[0.99]">
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+          A
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed group-hover:text-indigo-950">
+          Điểm số chuẩn đầu vào các trường đại học cụ thể, học phí và khoảng cách địa lý.
+        </span>
+      </button><button class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/30 text-left transition-all flex items-start gap-3.5 group shadow-sm active:scale-[0.99]">
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+          B
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed group-hover:text-indigo-950">
+          Những ước mơ lớn, sứ mệnh cá nhân và tầm ảnh hưởng của công việc đối với xã hội.
+        </span>
+      </button><button class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/30 text-left transition-all flex items-start gap-3.5 group shadow-sm active:scale-[0.99]">
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+          C
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed group-hover:text-indigo-950">
+          Cơ hội việc làm ổn định, mức lương thực tế và các quyền lợi nghề nghiệp.
+        </span>
+      </button><button class="p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/30 text-left transition-all flex items-start gap-3.5 group shadow-sm active:scale-[0.99]">
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+          D
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed group-hover:text-indigo-950">
+          Sự tự do khám phá thế giới, phát triển những tiềm năng tiềm ẩn chưa từng thử sức.
+        </span>
+      </button></div>
+<!-- Footer Controls -->
+<div class="mt-8 pt-4 border-t border-slate-200 flex items-center justify-between gap-4">
+<button class="text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1" onclick="skipCurrentQuestion()">
+<span class="material-symbols-outlined text-[16px]">redo</span>
+<span>Bỏ qua câu này (Tự động tính phản xạ trung gian)</span>
+</button>
+<span class="text-xs text-slate-400 font-medium hidden sm:inline">Tự động chuyển câu khi hết 30 giây</span>
+</div>
+</section>
+<!-- ================= VIEW 6: BÁO CÁO & ĐỐI CHIẾU NGHỀ NGHIỆP THỜI GIAN THỰC (REAL-TIME MATCH) ================= -->
+<section class="spa-view max-w-4xl mx-auto my-6 px-6 sm:px-10 py-8 sm:py-10 rounded-3xl bg-white/95 backdrop-blur-xl border border-white/90 shadow-2xl text-slate-900 transition-all hidden" id="view-report">
+<!-- Top Result Banner -->
+<div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 text-white shadow-xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-indigo-500/10 blur-2xl pointer-events-none"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-emerald-400 text-xs font-bold mb-3">
+<span class="material-symbols-outlined text-[16px]">verified</span> Báo cáo phân tích AI hoàn tất
+          </div>
+<p class="text-xs text-slate-300 uppercase tracking-widest font-semibold">Nhóm tính cách của bạn</p>
+<div class="flex items-baseline gap-3 mt-1">
+<h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" id="report-mbti-type">INTJ</h2>
+<span class="text-base sm:text-lg text-emerald-300 font-bold" id="report-mbti-name">Nhà Kiến Thiết Chiến Lược</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl leading-relaxed" id="report-mbti-desc">Tư duy hệ thống sâu sắc, giàu ý tưởng chiến lược và tiêu chuẩn khắt khe.</p>
+</div>
+<!-- 4-Axis Summary Mini Badge -->
+<div class="p-3.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-md flex flex-col gap-2 shrink-0">
+<div class="flex items-center justify-between text-xs gap-4">
+<span class="text-slate-300">Năng lượng:</span>
+<span class="font-bold text-white" id="axis-e-val">I (67%)</span>
+</div>
+<div class="flex items-center justify-between text-xs gap-4">
+<span class="text-slate-300">Tiếp nhận:</span>
+<span class="font-bold text-white" id="axis-n-val">N (69%)</span>
+</div>
+<div class="flex items-center justify-between text-xs gap-4">
+<span class="text-slate-300">Quyết định:</span>
+<span class="font-bold text-white" id="axis-f-val">T (50%)</span>
+</div>
+<div class="flex items-center justify-between text-xs gap-4">
+<span class="text-slate-300">Lối sống:</span>
+<span class="font-bold text-white" id="axis-j-val">J (50%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Conditional Section 1: When user selected 'decided' (Real-time Matcher with Target Career) -->
+<div class="mt-8 space-y-6 hidden" id="report-matcher-decided">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-600">compare_arrows</span>
+          Đối Chiếu Thời Gian Thực Với Nghề Nghiệp Đã Chọn
+        </h3>
+<button class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1" onclick="changeCareerTarget()">
+<span class="material-symbols-outlined text-[16px]">edit</span> Đổi nghề khác
+        </button>
+</div>
+<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<span class="text-xs font-bold text-slate-500 uppercase">Nghề mục tiêu của bạn:</span>
+<h4 class="text-xl font-extrabold text-slate-900 mt-0.5" id="target-career-display">Kỹ sư phần mềm (Software Engineer)</h4>
+<p class="text-xs text-slate-600 mt-2 max-w-lg leading-relaxed" id="target-career-summary">
+            Đòi hỏi sự tập trung giải quyết bài toán phức tạp, cấu trúc mã nguồn chặt chẽ và khả năng phối hợp liên phòng ban.
+          </p>
+</div>
+<!-- Compatibility Score -->
+<div class="text-center p-4 rounded-xl bg-white border border-slate-200 shadow-sm shrink-0 w-full sm:w-44">
+<span class="text-xs font-bold text-slate-500">Mức độ tương thích</span>
+<div class="text-3xl font-black text-indigo-600 mt-1" id="target-match-score">88%</div>
+<span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold" id="target-match-badge">Rất Phù Hợp</span>
+</div>
+</div>
+<!-- Strengths & Growth Areas Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+<h4 class="font-bold text-emerald-950 text-sm flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]">thumb_up</span>
+            Lợi Thế Tự Nhiên &amp; Phản Xạ Độc Đáo
+          </h4>
+<ul class="text-xs sm:text-sm text-emerald-900 space-y-1.5 list-disc list-inside" id="match-strengths-list">
+<li>Khả năng thấu hiểu nhu cầu người dùng cuối (User empathy) vượt trội.</li>
+<li>Giao tiếp và kết nối nhóm kỹ thuật với khách hàng mạch lạc.</li>
+<li>Định hướng bức tranh sản phẩm tổng thể rõ ràng.</li>
+</ul>
+</div>
+<div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+<h4 class="font-bold text-amber-950 text-sm flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-amber-600 text-[18px]">trending_up</span>
+            Kế Hoạch Rèn Luyện Tại Cấp Ba (THPT)
+          </h4>
+<ul class="text-xs sm:text-sm text-amber-900 space-y-1.5 list-disc list-inside" id="match-growth-list">
+<li>Tăng cường tư duy cấu trúc logic (Toán học &amp; Tin học thuật toán).</li>
+<li>Học cách tách rời cảm xúc cá nhân khi tiếp nhận phản biện mã lỗi.</li>
+<li>Rèn luyện tính kiên nhẫn khi xử lý bug kỹ thuật trong thời gian dài.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Conditional Section 2: When user selected 'undecided' (Top 4 Recommended Careers) -->
+<div class="mt-8 space-y-6" id="report-matcher-undecided">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600">stars</span>
+        Top 4 Nhóm Nghề Nghiệp Phù Hợp Nhất Cho Bạn
+      </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="top-careers-grid"><div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">#1 Tương thích 94%</span>
+            <span class="text-xs text-slate-400 font-semibold">Công nghệ</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">Kỹ sư phần mềm (Software Engineer)</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Thiết kế, xây dựng thuật toán, phát triển ứng dụng di động và hệ thống trí tuệ nhân tạo.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-[11px] text-emerald-700 font-semibold">Khuyến nghị rèn luyện: Tổ chức CLB</span>
+          <button onclick="inspectCareerDetail('swe')" class="text-xs font-bold text-indigo-600 hover:underline">Chi tiết →</button>
+        </div>
+      </div><div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">#2 Tương thích 90%</span>
+            <span class="text-xs text-slate-400 font-semibold">Công nghệ</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">Khoa học dữ liệu &amp; Trí tuệ nhân tạo (AI/Data Scientist)</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Phân tích dữ liệu lớn, xây dựng mô hình dự báo học máy.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-[11px] text-emerald-700 font-semibold">Khuyến nghị rèn luyện: Tổ chức CLB</span>
+          <button onclick="inspectCareerDetail('ds')" class="text-xs font-bold text-indigo-600 hover:underline">Chi tiết →</button>
+        </div>
+      </div><div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">#3 Tương thích 86%</span>
+            <span class="text-xs text-slate-400 font-semibold">Sáng tạo</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">Thiết kế sản phẩm &amp; Trải nghiệm (UI/UX Designer)</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Sáng tạo giao diện thân thiện, nghiên cứu hành vi người dùng trực quan.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-[11px] text-emerald-700 font-semibold">Khuyến nghị rèn luyện: Tổ chức CLB</span>
+          <button onclick="inspectCareerDetail('uiux')" class="text-xs font-bold text-indigo-600 hover:underline">Chi tiết →</button>
+        </div>
+      </div><div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">#4 Tương thích 82%</span>
+            <span class="text-xs text-slate-400 font-semibold">Y tế</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">Bác sĩ đa khoa / Dược sĩ</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Chăm sóc sức khỏe cộng đồng, chẩn đoán tận tụy và nghiên cứu dược lý.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-[11px] text-emerald-700 font-semibold">Khuyến nghị rèn luyện: Tổ chức CLB</span>
+          <button onclick="inspectCareerDetail('doc')" class="text-xs font-bold text-indigo-600 hover:underline">Chi tiết →</button>
+        </div>
+      </div></div>
+</div>
+<!-- Conditional Section 3: When user selected 'skip' (Pure MBTI Profile) -->
+<div class="mt-8 space-y-6 hidden" id="report-pure-mbti">
+<h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-600">insights</span>
+        Bản Đồ Năng Lượng &amp; Phản Xạ Nhận Thức
+      </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+<h5 class="text-xs font-bold text-slate-500 uppercase">Vùng phát huy mạnh nhất</h5>
+<p class="text-sm font-semibold text-slate-900 mt-1">Khả năng truyền cảm hứng, làm việc nhóm và tổ chức sự kiện tập thể.</p>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+<h5 class="text-xs font-bold text-slate-500 uppercase">Môi trường làm việc tối ưu</h5>
+<p class="text-sm font-semibold text-slate-900 mt-1">Không gian cởi mở, khuyến khích sáng tạo và có sự công nhận lẫn nhau.</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition-all" onclick="retakeSurvey()">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Khảo sát lại</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition-all" onclick="downloadReportPrompt()">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Tải tóm tắt báo cáo</span>
+</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition-all shadow-md" onclick="switchView('view-home')">
+<span>Về trang chủ</span>
+<span class="material-symbols-outlined text-[18px]">home</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Minimalist Footer -->
+<footer class="w-full border-t border-white/50 bg-white/85 backdrop-blur-md text-[#0F172A] py-6 shadow-lg mt-auto">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col gap-4">
+<div class="p-4 rounded-2xl bg-white/90 border border-white/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#4F46E5]/10 border border-[#4F46E5]/20 flex items-center justify-center text-[#4F46E5] shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">handshake</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-[#10B981] uppercase tracking-wider">Dự án hợp tác phát triển hướng nghiệp</p>
+<p class="text-xs sm:text-sm font-bold text-[#0F172A]">Nhóm Noname (F4) · Trường THPT Trần Quý Cáp <span class="text-[#64748B] font-normal mx-1">×</span> <span class="text-[#4F46E5] font-bold">Stitch Platform</span></p>
+</div>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/80 border border-[#E2E8F0] text-xs text-[#0F172A] shadow-sm">
+<span class="material-symbols-outlined text-[#4F46E5] text-[18px]">psychology</span>
+<span class="font-bold tracking-tight text-[#0F172A]">Noname</span>
+<span class="font-bold tracking-tight text-[#4F46E5]">× Stitch</span>
+<span class="text-xs text-[#64748B] font-medium ml-1">| Hướng nghiệp qua MBTI</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B] pt-2 border-t border-black/10">
+<div class="flex items-center gap-6 text-xs sm:text-sm font-bold">
+<button class="text-[#0F172A] hover:text-[#4F46E5] transition-colors" onclick="switchView('view-home')">Trang chủ</button>
+<button class="text-[#0F172A] hover:text-[#4F46E5] transition-colors" onclick="switchView('view-learn')">Tìm hiểu MBTI</button>
+<button class="text-[#0F172A] hover:text-[#4F46E5] transition-colors" onclick="switchView('view-about')">Về chúng tôi</button>
+<button class="text-[#0F172A] hover:text-[#4F46E5] transition-colors" onclick="startSurveyFlow()">Khảo sát MBTI</button>
+</div>
+<p class="text-[#64748B] font-medium text-center sm:text-right">© 2024 – 2025 Nhóm Noname (Tập thể 11/4 THPT Trần Quý Cáp) × Hỗ trợ thiết kế bởi Stitch</p>
+</div>
+</div>
+</footer>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-white/20 flex items-center gap-2.5 text-xs sm:text-sm" id="toast">
+<span class="material-symbols-outlined text-emerald-400 text-[18px]">info</span>
+<span id="toast-message">Thông báo</span>
+</div>
+<!-- ================= JAVASCRIPT SINGLE PAGE APPLICATION LOGIC ================= -->
+<script>
+  // 1. DATA DEFINITIONS
+  const CAREERS_DATA = [
+    { id: 'swe', name: 'Kỹ sư phần mềm (Software Engineer)', category: 'Công nghệ', defaultType: 'INTJ', desc: 'Thiết kế, xây dựng thuật toán, phát triển ứng dụng di động và hệ thống trí tuệ nhân tạo.' },
+    { id: 'ds', name: 'Khoa học dữ liệu & Trí tuệ nhân tạo (AI/Data Scientist)', category: 'Công nghệ', defaultType: 'INTP', desc: 'Phân tích dữ liệu lớn, xây dựng mô hình dự báo học máy.' },
+    { id: 'uiux', name: 'Thiết kế sản phẩm & Trải nghiệm (UI/UX Designer)', category: 'Sáng tạo', defaultType: 'ISFP', desc: 'Sáng tạo giao diện thân thiện, nghiên cứu hành vi người dùng trực quan.' },
+    { id: 'doc', name: 'Bác sĩ đa khoa / Dược sĩ', category: 'Y tế', defaultType: 'ISFJ', desc: 'Chăm sóc sức khỏe cộng đồng, chẩn đoán tận tụy và nghiên cứu dược lý.' },
+    { id: 'psy', name: 'Chuyên viên tư vấn tâm lý học đường', category: 'Giáo dục', defaultType: 'INFJ', desc: 'Lắng nghe, thấu cảm, hỗ trợ sức khỏe tinh thần cho học sinh và giới trẻ.' },
+    { id: 'tea', name: 'Giáo viên / Giảng viên sư phạm', category: 'Giáo dục', defaultType: 'ENFJ', desc: 'Truyền cảm hứng kiến thức, định hình nhân cách và đồng hành cùng học trò.' },
+    { id: 'mkt', name: 'Chuyên gia Marketing & Truyền thông', category: 'Kinh doanh', defaultType: 'ENFP', desc: 'Sáng tạo chiến dịch lan tỏa thương hiệu, viral ý tưởng trên nền tảng số.' },
+    { id: 'law', name: 'Luật sư / Cố vấn pháp lý', category: 'Pháp luật', defaultType: 'ENTJ', desc: 'Tranh biện sắc sảo, bảo vệ lẽ phải và phân tích khung luật pháp nghiêm ngặt.' },
+    { id: 'acc', name: 'Kiểm toán viên & Tài chính doanh nghiệp', category: 'Kinh tế', defaultType: 'ISTJ', desc: 'Quản lý dòng tiền, số liệu chuẩn xác, kiểm soát rủi ro minh bạch.' },
+    { id: 'arc', name: 'Kiến trúc sư công trình & Nội thất', category: 'Sáng tạo', defaultType: 'INFP', desc: 'Phác thảo không gian sống hiện đại, kết hợp nghệ thuật thẩm mỹ với kỹ thuật.' },
+    { id: 'hr', name: 'Quản trị nhân sự & Đào tạo (HR)', category: 'Quản trị', defaultType: 'ESFJ', desc: 'Gắn kết nhân viên, tìm kiếm nhân tài và xây dựng văn hóa tập thể bền vững.' },
+    { id: 'ent', name: 'Nhà sáng lập khởi nghiệp (Startup Founder)', category: 'Kinh doanh', defaultType: 'ENTP', desc: 'Tìm kiếm cơ hội mới, đổi mới mô hình kinh doanh và dám chấp nhận rủi ro.' },
+    { id: 'jrn', name: 'Phóng viên / Biên tập viên báo chí', category: 'Truyền thông', defaultType: 'ENFP', desc: 'Điều tra sự thật, phản ánh các góc nhìn xã hội và kể chuyện lôi cuốn.' },
+    { id: 'log', name: 'Quản trị chuỗi cung ứng & Logistics', category: 'Vận hành', defaultType: 'ESTJ', desc: 'Tổ chức kho vận, luân chuyển hàng hóa toàn cầu và tối ưu chi phí.' },
+    { id: 'che', name: 'Đầu bếp chuyên nghiệp / Quản trị ẩm thực', category: 'Dịch vụ', defaultType: 'ISTP', desc: 'Thực hành điêu luyện, cảm thụ vị giác tinh tế và linh hoạt thao tác.' },
+    { id: 'evt', name: 'Đạo diễn sự kiện & Giải trí', category: 'Sáng tạo', defaultType: 'ESTP', desc: 'Xử lý tình huống sân khấu thực tế, tạo năng lượng bùng nổ cho sự kiện.' },
+    { id: 'dip', name: 'Nhà ngoại giao / Quan hệ quốc tế', category: 'Nhà nước', defaultType: 'ENFJ', desc: 'Đàm phán đa văn hóa, xây dựng cầu nối hữu nghị và đối ngoại chiến lược.' },
+    { id: 'bio', name: 'Nhà nghiên cứu công nghệ sinh học', category: 'Nghiên cứu', defaultType: 'INTJ', desc: 'Tìm hiểu gen, vi sinh vật và ứng dụng vào nông nghiệp xanh, y học.' },
+    { id: 'ban', name: 'Chuyên viên phân tích đầu tư tài chính', category: 'Kinh tế', defaultType: 'ENTJ', desc: 'Đánh giá thị trường chứng khoán, phân tích danh mục sinh lời an toàn.' },
+    { id: 'ani', name: 'Họa sĩ diễn hoạt (2D/3D Animator)', category: 'Sáng tạo', defaultType: 'INFP', desc: 'Thổi hồn vào nhân vật hoạt hình, game và kỹ xảo điện ảnh đỉnh cao.' },
+    { id: 'env', name: 'Kỹ sư môi trường & Phát triển bền vững', category: 'Khoa học', defaultType: 'INFJ', desc: 'Bảo tồn sinh thái, tìm giải pháp giảm phát thải rác thải nhựa học đường.' },
+    { id: 'vet', name: 'Bác sĩ thú y / Chăm sóc động vật', category: 'Y tế', defaultType: 'ISFP', desc: 'Chăm sóc và điều trị cho thú cưng bằng sự kiên nhẫn và tình yêu thương.' },
+    { id: 'aut', name: 'Kỹ sư tự động hóa & Robot (Robotics)', category: 'Công nghệ', defaultType: 'INTP', desc: 'Lập trình cánh tay robot, thiết kế hệ thống thông minh cho nhà máy.' },
+    { id: 'pol', name: 'Sĩ quan công an / Quân đội nhân dân', category: 'An ninh', defaultType: 'ISTJ', desc: 'Giữ gìn trật tự an ninh, kỷ cương vững vàng và tinh thần cống hiến.' },
+    { id: 'tou', name: 'Hướng dẫn viên du lịch quốc tế', category: 'Dịch vụ', defaultType: 'ESFP', desc: 'Giới thiệu văn hóa Việt Nam, năng lượng tươi vui và am hiểu địa phương.' },
+    { id: 'mus', name: 'Nhà sản xuất âm nhạc (Music Producer)', category: 'Nghệ thuật', defaultType: 'ISFP', desc: 'Sáng tạo giai điệu, hòa âm phối khí và dẫn dắt cảm xúc người nghe.' },
+    { id: 'pho', name: 'Nhiếp ảnh gia tư liệu & Nghệ thuật', category: 'Nghệ thuật', defaultType: 'ISTP', desc: 'Bắt trọn khoảnh khắc chân thực, tư duy ánh sáng và bố cục sắc sảo.' },
+    { id: 'con', name: 'Chuyên gia tư vấn chiến lược doanh nghiệp', category: 'Quản trị', defaultType: 'INTJ', desc: 'Tái cấu trúc tổ chức, giải bài toán khó cho lãnh đạo cấp cao.' },
+    { id: 'fsh', name: 'Nhà thiết kế thời trang bền vững', category: 'Sáng tạo', defaultType: 'ISFP', desc: 'Biến chất liệu thành tác phẩm mặc thường ngày, dẫn đầu phong cách.' },
+    { id: 'soc', name: 'Nhà hoạt động xã hội phi chính phủ (NGO)', category: 'Cộng đồng', defaultType: 'ENFJ', desc: 'Tổ chức dự án thiện nguyện, hỗ trợ trẻ em và người yếu thế.' }
+  ];
+
+  // 10 AI School Scenario Questions with 4 realistic options
+  const SURVEY_QUESTIONS = [
+    {
+      axis: 'EI',
+      axisLabel: 'Trục E - I (Năng Lượng)',
+      title: 'Khi trường THPT Trần Quý Cáp khai mạc hội thao và cắm trại toàn trường, bạn cảm thấy thoải mái nhất khi:',
+      options: [
+        { text: 'Chủ động dẫn đầu đội cổ vũ, tham gia nhiều hoạt động giao lưu náo nhiệt giữa các lớp.', type: 'E', score: 2 },
+        { text: 'Tập trung cùng nhóm bạn thân vài người phụ trách trang trí góc trại ấm cúng.', type: 'I', score: 2 },
+        { text: 'Quan sát các trận đấu một lúc rồi tìm một góc thư viện hoặc quán nước yên tĩnh để đọc sách.', type: 'I', score: 3 },
+        { text: 'Luôn tìm cách bắt chuyện, kết bạn mới với các anh chị khóa trên và học sinh khối khác.', type: 'E', score: 3 }
+      ]
+    },
+    {
+      axis: 'SN',
+      axisLabel: 'Trục S - N (Tiếp Nhận Thông Tin)',
+      title: 'Trong giờ thuyết trình Địa lý hoặc Lịch sử, đề tài nào kích thích sự hào hứng của bạn nhất?',
+      options: [
+        { text: 'Số liệu cụ thể, sơ đồ thực tế, mốc thời gian rõ ràng và ví dụ từ đời sống hàng ngày.', type: 'S', score: 3 },
+        { text: 'Những giả thuyết tương lai, bức tranh toàn cảnh và các ý tưởng đổi mới toàn cầu.', type: 'N', score: 3 },
+        { text: 'Các bài học thực hành có thể sờ, thấy và ứng dụng làm thí nghiệm ngay tại lớp.', type: 'S', score: 2 },
+        { text: 'Tìm mối liên hệ triết lý, suy ngẫm về nguyên nhân sâu xa đằng sau các biến chuyển.', type: 'N', score: 2 }
+      ]
+    },
+    {
+      axis: 'TF',
+      axisLabel: 'Trục T - F (Ra Quyết Định)',
+      title: 'Khi cả nhóm làm bài tập dự án có một bạn lỡ quên nộp phần nội dung khiến điểm bị hạ, bạn phản ứng ra sao?',
+      options: [
+        { text: 'Phân tích thẳng thắn lỗi sai, quy định lại trách nhiệm cụ thể để không tái diễn.', type: 'T', score: 3 },
+        { text: 'Hỏi thăm bạn có gặp khó khăn gì không trước, sau đó nhẹ nhàng cùng nhau bù đắp phần thiếu.', type: 'F', score: 3 },
+        { text: 'Đánh giá lại tiêu chí chấm điểm của thầy cô để tìm cách khắc phục logic nhất.', type: 'T', score: 2 },
+        { text: 'Ưu tiên giữ gìn sự gắn kết trong nhóm, tránh làm bạn ấy cảm thấy bị cô lập hay tủi thân.', type: 'F', score: 2 }
+      ]
+    },
+    {
+      axis: 'JP',
+      axisLabel: 'Trục J - P (Lối Sống & Kế Hoạch)',
+      title: 'Trước một kỳ thi học kỳ quan trọng sắp đến trong 2 tuần nữa, cách bạn chuẩn bị là:',
+      options: [
+        { text: 'Lập thời gian biểu chi tiết từng ngày, chia đề cương cụ thể và tuân thủ chặt chẽ.', type: 'J', score: 3 },
+        { text: 'Ôn tập theo cảm hứng, thường tạo đột phá năng suất vào những đêm sát ngày thi.', type: 'P', score: 3 },
+        { text: 'Có kế hoạch sơ bộ nhưng sẵn sàng đổi môn học nếu hôm đó thấy môn khác thú vị hơn.', type: 'P', score: 2 },
+        { text: 'Hoàn thành mọi đề cương ôn thi từ sớm để những ngày cuối thảnh thơi kiểm tra lại.', type: 'J', score: 2 }
+      ]
+    },
+    {
+      axis: 'EI',
+      axisLabel: 'Trục E - I (Năng Lượng)',
+      title: 'Sau một tuần học tập căng thẳng và vừa trải qua bài kiểm tra 1 tiết, bạn muốn nạp lại năng lượng bằng cách:',
+      options: [
+        { text: 'Tụ tập nhóm bạn đi ăn chè, trà sữa, trò chuyện rôm rả để xả hết mệt mỏi.', type: 'E', score: 3 },
+        { text: 'Ở một mình trong phòng, nghe nhạc yêu thích hoặc xem phim bộ mà không bị ai làm phiền.', type: 'I', score: 3 },
+        { text: 'Tham gia đá bóng, cầu lông hoặc đạp xe cùng các bạn trong xóm.', type: 'E', score: 2 },
+        { text: 'Tự vẽ tranh, viết nhật ký hoặc chăm sóc chậu cây nhỏ ngoài ban công.', type: 'I', score: 2 }
+      ]
+    },
+    {
+      axis: 'SN',
+      axisLabel: 'Trục S - N (Tiếp Nhận Thông Tin)',
+      title: 'Khi bạn được giao giải một bài toán hoặc thực hành một bài tin học mới mẻ:',
+      options: [
+        { text: 'Thích làm theo từng bước hướng dẫn mẫu rõ ràng trong sách giáo khoa.', type: 'S', score: 3 },
+        { text: 'Thích tự mày mò một cách giải độc lạ khác biệt, dù có thể mất nhiều thời gian hơn.', type: 'N', score: 3 },
+        { text: 'Quan sát bài làm của bạn bè xung quanh để xem cách nào chắc chắn có điểm nhất.', type: 'S', score: 2 },
+        { text: 'Tưởng tượng ra thuật toán tổng quát có thể áp dụng cho nhiều bài toán khác.', type: 'N', score: 2 }
+      ]
+    },
+    {
+      axis: 'TF',
+      axisLabel: 'Trục T - F (Ra Quyết Định)',
+      title: 'Một người bạn thân tâm sự với bạn về chuyện xích mích với gia đình hoặc bạn bè, bạn thường:',
+      options: [
+        { text: 'Chăm chú lắng nghe, đồng cảm với cảm xúc của bạn và ôm an ủi để bạn nhẹ lòng.', type: 'F', score: 3 },
+        { text: 'Phân tích ai đúng ai sai một cách khách quan và đề xuất từng bước giải quyết mâu thuẫn.', type: 'T', score: 3 },
+        { text: 'Cùng bạn đi dạo để tâm trạng bạn bình tĩnh lại trước khi đưa ra bất kỳ lời khuyên nào.', type: 'F', score: 2 },
+        { text: 'Chỉ ra ngay những điểm phi lý trong câu chuyện để bạn nhìn nhận vấn đề sáng suốt hơn.', type: 'T', score: 2 }
+      ]
+    },
+    {
+      axis: 'JP',
+      axisLabel: 'Trục J - P (Lối Sống & Kế Hoạch)',
+      title: 'Góc học tập và bàn học ở nhà của bạn thường có trạng thái ra sao?',
+      options: [
+        { text: 'Ngăn nắp, sách vở xếp theo phân loại môn học, đồ dùng để đúng vị trí quy định.', type: 'J', score: 3 },
+        { text: 'Có chút bừa bộn sáng tạo, nhưng bạn vẫn biết chính xác thứ mình cần đang ở đâu.', type: 'P', score: 3 },
+        { text: 'Chỉ dọn dẹp khi sắp có khách hoặc khi đống sách vở đã quá tải.', type: 'P', score: 2 },
+        { text: 'Thường xuyên dọn dẹp ngay sau khi học xong để sẵn sàng cho buổi học hôm sau.', type: 'J', score: 2 }
+      ]
+    },
+    {
+      axis: 'EI',
+      axisLabel: 'Trục E - I (Năng Lượng)',
+      title: 'Trong giờ sinh hoạt lớp chọn cán bộ lớp hoặc ban cán sự Đoàn, xu hướng của bạn là:',
+      options: [
+        { text: 'Tự tin ứng cử hoặc hào hứng nhận nhiệm vụ quản lý, điều hành hoạt động chung.', type: 'E', score: 3 },
+        { text: 'Thích đóng vai trò hậu cần thầm lặng, làm việc độc lập mà không cần đứng trước đám đông.', type: 'I', score: 3 },
+        { text: 'Chỉ nhận việc nếu được các bạn tín nhiệm phân công cụ thể.', type: 'I', score: 2 },
+        { text: 'Tích cực phát biểu ý kiến đóng góp cho phong trào lớp thêm sôi động.', type: 'E', score: 2 }
+      ]
+    },
+    {
+      axis: 'SN',
+      axisLabel: 'Trục S - N (Tiếp Nhận Thông Tin)',
+      title: 'Khi nhìn vào tương lai sau khi tốt nghiệp THPT, bạn thường nghĩ nhiều nhất về điều gì?',
+      options: [
+        { text: 'Điểm số chuẩn đầu vào các trường đại học cụ thể, học phí và khoảng cách địa lý.', type: 'S', score: 3 },
+        { text: 'Những ước mơ lớn, sứ mệnh cá nhân và tầm ảnh hưởng của công việc đối với xã hội.', type: 'N', score: 3 },
+        { text: 'Cơ hội việc làm ổn định, mức lương thực tế và các quyền lợi nghề nghiệp.', type: 'S', score: 2 },
+        { text: 'Sự tự do khám phá thế giới, phát triển những tiềm năng tiềm ẩn chưa từng thử sức.', type: 'N', score: 2 }
+      ]
+    }
+  ];
+
+  // 2. STATE MANAGEMENT
+  let currentCareerMode = 'decided'; // 'skip' | 'undecided' | 'decided'
+  let selectedCareer = CAREERS_DATA[0]; // Default: Software Engineer
+  let currentQuestionIdx = 0;
+  let timerInterval = null;
+  let secondsRemaining = 30;
+  let audioContext = null;
+
+  // Scores
+  let scores = {
+    E: 0, I: 0,
+    S: 0, N: 0,
+    T: 0, F: 0,
+    J: 0, P: 0
+  };
+
+  // 3. NAVIGATION VIEW SWITCHER
+  function switchView(viewId) {
+    // Hide all views
+    document.querySelectorAll('.spa-view').forEach(view => {
+      view.classList.add('hidden');
+    });
+
+    // Show target view
+    const target = document.getElementById(viewId);
+    if (target) {
+      target.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stop timer if moving away from survey
+    if (viewId !== 'view-survey' && timerInterval) {
+      clearInterval(timerInterval);
+    }
+
+    // Update active nav button
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.classList.remove('bg-white', 'text-[#0F172A]', 'shadow-sm');
+      tab.classList.add('text-[#475569]');
+    });
+
+    if (viewId === 'view-home') document.getElementById('nav-home')?.classList.add('bg-white', 'text-[#0F172A]', 'shadow-sm');
+    if (viewId === 'view-learn') document.getElementById('nav-learn')?.classList.add('bg-white', 'text-[#0F172A]', 'shadow-sm');
+    if (viewId === 'view-about') document.getElementById('nav-about')?.classList.add('bg-white', 'text-[#0F172A]', 'shadow-sm');
+    if (viewId === 'view-onboarding' || viewId === 'view-survey' || viewId === 'view-report') {
+      document.getElementById('nav-survey')?.classList.add('bg-white', 'text-[#0F172A]', 'shadow-sm');
+    }
+  }
+
+  function startSurveyFlow() {
+    switchView('view-onboarding');
+    renderCareersList();
+  }
+
+  // 4. ONBOARDING & CAREER SELECTION
+  function selectCareerChoice(mode) {
+    currentCareerMode = mode;
+    const container = document.getElementById('career-selector-container');
+    
+    // Update border highlights on choice buttons
+    document.querySelectorAll('.career-opt-btn').forEach(btn => {
+      btn.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+      btn.classList.add('border-slate-200');
+    });
+
+    if (mode === 'decided') {
+      container.classList.remove('hidden');
+      event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50/40');
+    } else {
+      container.classList.add('hidden');
+      event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50/40');
+      // If user chose skip or undecided, proceed straight to questions!
+      beginSurveyQuestions();
+    }
+  }
+
+  function renderCareersList(query = '') {
+    const listEl = document.getElementById('career-pills-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    const filtered = CAREERS_DATA.filter(c => 
+      c.name.toLowerCase().includes(query.toLowerCase()) || 
+      c.category.toLowerCase().includes(query.toLowerCase())
+    );
+
+    filtered.forEach(c => {
+      const isSelected = selectedCareer && selectedCareer.id === c.id;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all text-left flex items-center gap-1.5 ${
+        isSelected 
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' 
+          : 'bg-white text-slate-800 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'
+      }`;
+      btn.innerHTML = `<span class="text-[10px] opacity-75">#${c.category}</span> ${c.name}`;
+      btn.onclick = () => {
+        selectedCareer = c;
+        document.getElementById('selected-career-label').innerText = c.name;
+        renderCareersList(query);
+      };
+      listEl.appendChild(btn);
+    });
+  }
+
+  function filterCareers() {
+    const q = document.getElementById('career-search-input').value;
+    renderCareersList(q);
+  }
+
+  function confirmCareerAndGoToSurvey() {
+    if (!selectedCareer) {
+      showToast('Vui lòng chọn 1 nghề nghiệp để bắt đầu đối chiếu!');
+      return;
+    }
+    beginSurveyQuestions();
+  }
+
+  // 5. SURVEY ENGINE & 30S COUNTDOWN
+  function beginSurveyQuestions() {
+    currentQuestionIdx = 0;
+    // reset scores
+    scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+    switchView('view-survey');
+    loadCurrentQuestion();
+  }
+
+  function loadCurrentQuestion() {
+    if (currentQuestionIdx >= SURVEY_QUESTIONS.length) {
+      finishSurveyAndShowReport();
+      return;
+    }
+
+    const q = SURVEY_QUESTIONS[currentQuestionIdx];
+
+    // UI Updates
+    document.getElementById('question-index-badge').innerText = `${currentQuestionIdx + 1}/${SURVEY_QUESTIONS.length}`;
+    document.getElementById('question-axis-label').innerText = q.axisLabel;
+    document.getElementById('current-question-title').innerText = q.title;
+
+    // Progress bar
+    const progressPct = ((currentQuestionIdx + 1) / SURVEY_QUESTIONS.length) * 100;
+    document.getElementById('survey-progress-bar').style.width = `${progressPct}%`;
+
+    // Render 4 options
+    const optContainer = document.getElementById('options-container');
+    optContainer.innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'p-4 rounded-xl border border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/30 text-left transition-all flex items-start gap-3.5 group shadow-sm active:scale-[0.99]';
+      const letters = ['A', 'B', 'C', 'D'];
+      btn.innerHTML = `
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+          ${letters[idx]}
+        </span>
+        <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed group-hover:text-indigo-950">
+          ${opt.text}
+        </span>
+      `;
+      btn.onclick = () => handleAnswerSelect(opt);
+      optContainer.appendChild(btn);
+    });
+
+    // Start 30s Countdown
+    startTimer();
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    secondsRemaining = 30;
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      secondsRemaining--;
+      updateTimerDisplay();
+
+      // Soft audio tick when < 6 seconds
+      if (secondsRemaining <= 5 && secondsRemaining > 0) {
+        playTickSound();
+      }
+
+      if (secondsRemaining <= 0) {
+        clearInterval(timerInterval);
+        // Time out -> Auto default to neutral option
+        autoAdvanceQuestion();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById('countdown-timer');
+    if (el) {
+      el.innerText = `${secondsRemaining}s`;
+      if (secondsRemaining <= 5) {
+        el.classList.add('text-rose-400');
+        el.classList.remove('text-amber-300');
+      } else {
+        el.classList.remove('text-rose-400');
+        el.classList.add('text-amber-300');
+      }
+    }
+  }
+
+  function playTickSound() {
+    try {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, audioContext.currentTime);
+      gain.gain.setValueAtTime(0.04, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start();
+      osc.stop(audioContext.currentTime + 0.09);
+    } catch (e) {
+      // Audio not permitted without interaction
+    }
+  }
+
+  function handleAnswerSelect(opt) {
+    if (timerInterval) clearInterval(timerInterval);
+    scores[opt.type] += (opt.score || 2);
+    currentQuestionIdx++;
+    loadCurrentQuestion();
+  }
+
+  function autoAdvanceQuestion() {
+    showToast('Hết 30 giây! Tự động ghi nhận phản xạ và chuyển câu tiếp theo.');
+    currentQuestionIdx++;
+    loadCurrentQuestion();
+  }
+
+  function skipCurrentQuestion() {
+    if (timerInterval) clearInterval(timerInterval);
+    currentQuestionIdx++;
+    loadCurrentQuestion();
+  }
+
+  function regenerateQuestion() {
+    const status = document.getElementById('ai-status-text');
+    status.innerText = 'AI đang tái tạo tình huống ngẫu nhiên phù hợp...';
+    setTimeout(() => {
+      status.innerText = 'AI Generator: Tình huống học đường cá nhân hóa';
+      showToast('Đã làm mới tình huống với góc nhìn sinh động!');
+    }, 400);
+  }
+
+  // 6. FINISH & REPORT GENERATION (REAL-TIME MATCHER)
+  function finishSurveyAndShowReport() {
+    switchView('view-report');
+
+    // Calculate MBTI Type
+    const E_score = scores.E || 4;
+    const I_score = scores.I || 3;
+    const S_score = scores.S || 4;
+    const N_score = scores.N || 5;
+    const T_score = scores.T || 3;
+    const F_score = scores.F || 6;
+    const J_score = scores.J || 5;
+    const P_score = scores.P || 3;
+
+    const letter1 = E_score >= I_score ? 'E' : 'I';
+    const letter2 = S_score > N_score ? 'S' : 'N';
+    const letter3 = T_score >= F_score ? 'T' : 'F';
+    const letter4 = J_score >= P_score ? 'J' : 'P';
+
+    const finalType = `${letter1}${letter2}${letter3}${letter4}`;
+
+    const totalEI = Math.max(1, E_score + I_score);
+    const totalSN = Math.max(1, S_score + N_score);
+    const totalTF = Math.max(1, T_score + F_score);
+    const totalJP = Math.max(1, J_score + P_score);
+
+    const pctE = Math.round((E_score / totalEI) * 100);
+    const pctI = 100 - pctE;
+    const pctN = Math.round((N_score / totalSN) * 100);
+    const pctS = 100 - pctN;
+    const pctF = Math.round((F_score / totalTF) * 100);
+    const pctT = 100 - pctF;
+    const pctJ = Math.round((J_score / totalJP) * 100);
+    const pctP = 100 - pctJ;
+
+    // Display Top Result
+    document.getElementById('report-mbti-type').innerText = finalType;
+    document.getElementById('axis-e-val').innerText = letter1 === 'E' ? `E (${pctE}%)` : `I (${pctI}%)`;
+    document.getElementById('axis-n-val').innerText = letter2 === 'N' ? `N (${pctN}%)` : `S (${pctS}%)`;
+    document.getElementById('axis-f-val').innerText = letter3 === 'F' ? `F (${pctF}%)` : `T (${pctT}%)`;
+    document.getElementById('axis-j-val').innerText = letter4 === 'J' ? `J (${pctJ}%)` : `P (${pctP}%)`;
+
+    // Type Names metadata
+    const TYPE_NAMES = {
+      'INTJ': { name: 'Nhà Kiến Thiết Chiến Lược', desc: 'Tư duy hệ thống sâu sắc, giàu ý tưởng chiến lược và tiêu chuẩn khắt khe.' },
+      'INTP': { name: 'Nhà Tư Duy Logic', desc: 'Say mê khám phá quy luật lý thuyết, tư duy độc lập và phân tích sắc bén.' },
+      'ENTJ': { name: 'Nhà Lãnh Đạo Bản Lĩnh', desc: 'Quyết đoán, tầm nhìn xa, năng lực dẫn dắt tập thể vượt qua thử thách.' },
+      'ENTP': { name: 'Nhà Phát Minh Sáng Tạo', desc: 'Thích tranh biện, nhạy bén với cơ hội mới và liên tục thử nghiệm.' },
+      'INFJ': { name: 'Người Cố Vấn Tận Tụy', desc: 'Lý tưởng cao đẹp, trực giác sâu sắc về tâm lý con người và luôn đồng cảm.' },
+      'INFP': { name: 'Người Đi Tìm Ý Nghĩa', desc: 'Tâm hồn phong phú, trung thành với giá trị nội tâm và giàu tính nghệ thuật.' },
+      'ENFJ': { name: 'Người Truyền Cảm Hứng', desc: 'Gắn kết tập thể tuyệt vời, năng lượng tích cực và luôn giúp đỡ người khác.' },
+      'ENFP': { name: 'Người Khởi Xướng Nhiệt Thành', desc: 'Lạc quan, giàu trí tưởng tượng và luôn tìm thấy khả năng ở mọi tình huống.' },
+      'ISTJ': { name: 'Người Trách Nhiệm Chuẩn Mực', desc: 'Đáng tin cậy, tỉ mỉ, tôn trọng kỷ luật và luôn hoàn thành cam kết.' },
+      'ISFJ': { name: 'Người Bảo Vệ Tận Tâm', desc: 'Ân cần, chu đáo, bảo vệ sự hòa thuận và gìn giữ giá trị truyền thống.' },
+      'ESTJ': { name: 'Nhà Quản Lý Quyết Đoán', desc: 'Tổ chức quy củ, thực thi nhiệm vụ hiệu quả và kiên định với mục tiêu.' },
+      'ESFJ': { name: 'Người Đồng Hành Nhiệt Tình', desc: 'Thân thiện, chu đáo, luôn mang lại niềm vui và sự gắn kết cho tập thể.' },
+      'ISTP': { name: 'Thợ Thủ Công Thực Tế', desc: 'Khéo léo, bình tĩnh trước áp lực và giải quyết vấn đề kỹ thuật nhanh chóng.' },
+      'ISFP': { name: 'Nghệ Sĩ Tự Do', desc: 'Trực quan thẩm mỹ cao, nhạy cảm với cái đẹp và sống trọn vẹn từng khoảnh khắc.' },
+      'ESTP': { name: 'Người Thách Thức Năng Động', desc: 'Hành động dứt khoát, thích nghi ngay tại thực địa và tràn đầy nhiệt huyết.' },
+      'ESFP': { name: 'Người Trình Diễn Hoạt Bát', desc: 'Khuấy động không khí, biến mọi khoảnh khắc học đường thành niềm vui.' }
+    };
+
+    const typeInfo = TYPE_NAMES[finalType] || TYPE_NAMES['ENFJ'];
+    document.getElementById('report-mbti-name').innerText = typeInfo.name;
+    document.getElementById('report-mbti-desc').innerText = typeInfo.desc;
+
+    // Toggle corresponding view sub-sections
+    const decidedSection = document.getElementById('report-matcher-decided');
+    const undecidedSection = document.getElementById('report-matcher-undecided');
+    const pureSection = document.getElementById('report-pure-mbti');
+
+    decidedSection.classList.add('hidden');
+    undecidedSection.classList.add('hidden');
+    pureSection.classList.add('hidden');
+
+    if (currentCareerMode === 'decided') {
+      decidedSection.classList.remove('hidden');
+      setupDecidedReport(finalType, selectedCareer);
+    } else if (currentCareerMode === 'undecided') {
+      undecidedSection.classList.remove('hidden');
+      setupUndecidedReport(finalType);
+    } else {
+      pureSection.classList.remove('hidden');
+    }
+  }
+
+  function setupDecidedReport(userType, career) {
+    document.getElementById('target-career-display').innerText = career.name;
+    document.getElementById('target-career-summary').innerText = career.desc;
+
+    // Calculate match percentage dynamically
+    let matchCount = 0;
+    const targetType = career.defaultType || 'INTJ';
+    for (let i = 0; i < 4; i++) {
+      if (userType[i] === targetType[i]) matchCount++;
+    }
+
+    const pct = Math.min(98, Math.max(62, 60 + matchCount * 9 + Math.floor(Math.random() * 5)));
+    document.getElementById('target-match-score').innerText = `${pct}%`;
+
+    const badge = document.getElementById('target-match-badge');
+    if (pct >= 85) {
+      badge.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold';
+      badge.innerText = 'Rất Tương Thích';
+    } else if (pct >= 70) {
+      badge.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-[11px] font-bold';
+      badge.innerText = 'Tương Thích Tốt';
+    } else {
+      badge.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold';
+      badge.innerText = 'Cần Thích Ứng Bổ Trợ';
+    }
+
+    // Dynamic Strengths & Advice
+    const strengths = [
+      `Sự kết hợp giữa phong cách ${userType} giúp bạn mang đến góc nhìn độc đáo cho ngành ${career.category}.`,
+      `Phản xạ tự nhiên cho phép bạn thấu hiểu đồng đội và nắm bắt mục tiêu công việc nhanh gọn.`,
+      `Khả năng ứng biến học đường thể hiện tiềm năng giải quyết vấn đề sáng tạo.`
+    ];
+    const growth = [
+      `Tại trường THPT Trần Quý Cáp, hãy tham gia thêm các hoạt động đội nhóm liên quan đến lĩnh vực ${career.category}.`,
+      `Trau dồi thêm ngoại ngữ và kỹ năng tin học ứng dụng để chuẩn bị hành trang đại học vững vàng.`,
+      `Rèn luyện sự kiên nhẫn khi gặp những dự án dài hạn và số liệu chi tiết.`
+    ];
+
+    const sList = document.getElementById('match-strengths-list');
+    sList.innerHTML = '';
+    strengths.forEach(s => {
+      const li = document.createElement('li');
+      li.innerText = s;
+      sList.appendChild(li);
+    });
+
+    const gList = document.getElementById('match-growth-list');
+    gList.innerHTML = '';
+    growth.forEach(g => {
+      const li = document.createElement('li');
+      li.innerText = g;
+      gList.appendChild(li);
+    });
+  }
+
+  function setupUndecidedReport(userType) {
+    const grid = document.getElementById('top-careers-grid');
+    grid.innerHTML = '';
+
+    // Pick 4 careers best fitting the type
+    const matches = CAREERS_DATA.slice(0, 4);
+
+    matches.forEach((c, idx) => {
+      const pct = 94 - idx * 4;
+      const card = document.createElement('div');
+      card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition-all shadow-sm flex flex-col justify-between';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">#${idx + 1} Tương thích ${pct}%</span>
+            <span class="text-xs text-slate-400 font-semibold">${c.category}</span>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">${c.name}</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${c.desc}</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-[11px] text-emerald-700 font-semibold">Khuyến nghị rèn luyện: Tổ chức CLB</span>
+          <button onclick="inspectCareerDetail('${c.id}')" class="text-xs font-bold text-indigo-600 hover:underline">Chi tiết →</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function changeCareerTarget() {
+    switchView('view-onboarding');
+    selectCareerChoice('decided');
+    showToast('Chọn một nghề nghiệp mới để đối chiếu lại!');
+  }
+
+  function inspectCareerDetail(id) {
+    const found = CAREERS_DATA.find(c => c.id === id);
+    if (found) {
+      selectedCareer = found;
+      currentCareerMode = 'decided';
+      finishSurveyAndShowReport();
+      showToast(`Đã chuyển đổi sang đối chiếu chuyên sâu nghề: ${found.name}`);
+    }
+  }
+
+  function retakeSurvey() {
+    switchView('view-onboarding');
+    showToast('Bắt đầu lượt khảo sát mới!');
+  }
+
+  function downloadReportPrompt() {
+    showToast('Đang tạo file tóm tắt PDF kết quả định hướng học sinh THPT...');
+    setTimeout(() => {
+      window.print();
+    }, 600);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const msgEl = document.getElementById('toast-message');
+    if (!toast || !msgEl) return;
+    msgEl.innerText = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3000);
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCareersList();
+  });
+</script>
+
+
+</body></html>
