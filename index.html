@@ -81,9 +81,9 @@
 </button>
 <!-- Nav Items -->
 <nav class="hidden lg:flex items-center p-1 rounded-xl bg-white/70 border border-white/80 shadow-sm backdrop-blur-sm gap-1">
-<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all text-[#475569]" id="nav-home" onclick="switchView('view-home')">Trang chủ</button>
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all bg-white text-[#0F172A] shadow-sm" id="nav-home" onclick="switchView('view-home')">Trang chủ</button>
 <button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all" id="nav-learn" onclick="switchView('view-learn')">Tìm hiểu về MBTI</button>
-<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all bg-white text-[#0F172A] shadow-sm" id="nav-about" onclick="switchView('view-about')">Về chúng tôi</button>
+<button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all" id="nav-about" onclick="switchView('view-about')">Về chúng tôi</button>
 <button class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-white/60 transition-all" id="nav-survey" onclick="switchView('view-onboarding')">Khảo sát MBTI</button>
 </nav>
 <!-- Header Action Button -->
@@ -98,7 +98,7 @@
 <!-- MAIN APP CONTAINER (SPA Views) -->
 <main class="w-full flex-grow flex flex-col justify-center px-4 sm:px-6 py-6 md:py-10 max-w-6xl mx-auto">
 <!-- ================= VIEW 1: TRANG CHỦ ================= -->
-<section class="spa-view max-w-4xl mx-auto my-6 px-6 sm:px-10 py-12 sm:py-14 text-center rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 shadow-2xl transition-all hidden" id="view-home">
+<section class="spa-view max-w-4xl mx-auto my-6 px-6 sm:px-10 py-12 sm:py-14 text-center rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 shadow-2xl transition-all" id="view-home">
 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-bold text-[#10B981] mb-6 shadow-sm">
 <span class="w-2 h-2 rounded-full bg-[#10B981] animate-ping"></span>
 <span>Khung tâm lý học ứng dụng · Đề tài F4 – THPT Trần Quý Cáp</span>
@@ -309,7 +309,7 @@
 </div>
 </section>
 <!-- ================= VIEW 3: VỀ CHÚNG TÔI ================= -->
-<section class="spa-view max-w-5xl mx-auto my-6 px-6 sm:px-8 py-8 sm:py-10 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-2xl text-slate-900 transition-all" id="view-about">
+<section class="spa-view max-w-5xl mx-auto my-6 px-6 sm:px-8 py-8 sm:py-10 rounded-3xl bg-white/90 backdrop-blur-xl border border-white/80 shadow-2xl text-slate-900 transition-all hidden" id="view-about">
 <div class="text-center max-w-2xl mx-auto pb-6 border-b border-slate-200">
 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-3"><span class="material-symbols-outlined text-[16px]">school</span> Đề tài Nghiên cứu · Trường THPT Trần Quý Cáp</div>
 <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Dự Án Nghiên Cứu Nhóm Noname (F4)</h2>
@@ -2183,6 +2183,8 @@
     renderCareersList();
   });
 </script>
+
+
 
 
 </body></html>
